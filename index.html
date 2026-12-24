@@ -31,6 +31,23 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .slogan{display:inline-block;margin-top:24px;background:var(--red);padding:9px 28px;border-radius:99px;font-weight:700;font-size:clamp(16px,2.2vw,19px)}
 .go{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;margin-inline:8px;padding:10px 26px;border-radius:12px;background:var(--gold);color:#0a1630;font-weight:700;font-size:18px;text-decoration:none}
 .go:hover{filter:brightness(1.08)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.actions .go{margin:0;gap:10px;min-width:230px;justify-content:center}
+.go svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button.go{border:0;cursor:pointer;font-family:inherit}
+.go.app{background:#fff;color:var(--navy)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fen{border:0;border-radius:20px;padding:0;width:min(440px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 60px rgba(8,12,40,.45)}
+.fen::backdrop{background:rgba(10,14,48,.6)}
+.fen .tete{background:var(--navy);color:#fff;padding:22px 24px 18px;display:flex;align-items:center;gap:14px}
+.fen .tete svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fen h3{font-size:20px;line-height:1.4}
+.fen .corps{padding:20px 24px 24px}
+.bientot{background:var(--mint);border-radius:14px;padding:14px 16px;font-weight:700;color:#0b5e66;line-height:1.7}
+.testeurs{margin-top:18px;border-top:1px solid #dfe6f2;padding-top:16px}
+.testeurs p{font-size:15px;color:var(--mute);line-height:1.7}
+.testeurs .go{margin:12px 0 0;width:100%;justify-content:center;font-size:17px}
+.fermer{display:block;margin:16px auto 0;background:none;border:0;color:var(--blue);font-weight:700;font-size:16px;line-height:1.6;font-family:inherit;cursor:pointer;padding:6px 14px}
 .why{background:var(--mint)}
 .why h2{color:var(--red)}
 .why p{max-width:62ch;font-size:19px}
@@ -76,7 +93,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <h1><bdi>BioIDSchool</bdi></h1>
 <p class="sub">نظام ذكي لتدبير الحضور والغياب بالمؤسسات التعليمية</p>
 <p class="slogan">بصمة ذكية نحو مدرسة المستقبل.</p>
-<div><a class="go" id="site-link" href="https://web-production-5f32f2d1.up.railway.app/">الدخول إلى المنصة</a></div>
+<div class="actions"><a class="go" id="site-link" href="https://web-production-5f32f2d1.up.railway.app/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>الموقع الإلكتروني</a><button type="button" class="go app" id="app-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>التطبيق المحمول</button></div>
 </div>
 </header>
 
@@ -140,10 +157,31 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <p class="foot"><bdi>BioIDSchool</bdi> – نحو مدرسة ذكية، آمنة ومتصلة بالمستقبل.</p>
 </div>
 </footer>
+<dialog class="fen" id="app-fen" aria-labelledby="app-titre">
+<div class="tete"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><h3 id="app-titre">التطبيق المحمول <bdi>BioIDSchool</bdi></h3></div>
+<div class="corps">
+<p class="bientot">التطبيق في مرحلة التجربة، وسيكون متاحاً قريباً على <bdi>Google Play</bdi>.</p>
+<div class="testeurs" id="app-testeurs" hidden>
+<p>لأعضاء فريق الاختبار فقط: افتح الرابط بحساب <bdi>Gmail</bdi> المسجّل في قائمة المختبِرين، على هاتف <bdi>Android</bdi>.</p>
+<a class="go" id="app-lien" href="#" target="_blank" rel="noopener">تثبيت التطبيق للمختبِرين</a>
+</div>
+<button type="button" class="fermer" id="app-fermer">إغلاق</button>
+</div>
+</dialog>
 <script>
 /* يظهر الزر فقط بعد وضع رابط حقيقي مكان: ضع-رابط-الموقع-هنا */
 var a=document.getElementById("site-link");
 if(a&&a.getAttribute("href").indexOf("http")===0){a.hidden=false}
+
+/* رابط الاختبار الداخلي من Play Console (Tests internes ← Testeurs ← Copier le lien) */
+var LIEN_TESTEURS="https://play.google.com/apps/internaltest/4701088661731445574";
+var fen=document.getElementById("app-fen"),btn=document.getElementById("app-btn");
+if(LIEN_TESTEURS.indexOf("https://play.google.com/")===0){document.getElementById("app-lien").href=LIEN_TESTEURS;document.getElementById("app-testeurs").hidden=false;}
+function ouvrir(){if(fen.showModal){fen.showModal();}else{fen.setAttribute("open","");}}
+function fermer(){if(fen.close){fen.close();}else{fen.removeAttribute("open");}btn.focus();}
+btn.addEventListener("click",ouvrir);
+document.getElementById("app-fermer").addEventListener("click",fermer);
+fen.addEventListener("click",function(e){if(e.target===fen)fermer();});
 </script>
 </body>
 </html>
